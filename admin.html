@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Admin</title>
+    <link rel="stylesheet" href="./css/global.css">
+    <link rel="stylesheet" href="./css/index.css">
+    <style>
+        .admin-container { max-width: 700px; margin: 2rem auto; padding: 2rem; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #0001; }
+        .admin-container h2 { margin-top: 0; }
+        .admin-container label { display: block; margin-top: 1rem; }
+        .admin-container input, .admin-container textarea, .admin-container select { width: 100%; padding: 0.5rem; margin-top: 0.25rem; }
+        .admin-container button { margin-top: 1rem; padding: 0.5rem 1.5rem; }
+        .folder-row { display: flex; gap: 1rem; align-items: center; }
+        .folder-row select, .folder-row input { flex: 1; }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <h2>Blog Admin</h2>
+        <form id="create-post-form">
+            <label>Title
+                <input type="text" id="title" required>
+            </label>
+            <label>Date
+                <input type="date" id="date">
+            </label>
+            <label>Body
+                <textarea id="content" rows="8" required></textarea>
+            </label>
+            <label>Folder (choose existing or create new)
+                <div class="folder-row">
+                    <select id="folder-select"></select>
+                    <span>or</span>
+                    <input type="text" id="new-folder" placeholder="New folder name">
+                </div>
+            </label>
+            <label>Password (for admin actions)
+                <input type="password" id="password" required>
+            </label>
+            <button type="submit">Create Post</button>
+        </form>
+    </div>
+    <script>
+    // Set your backend URL here
+    const BACKEND_URL = 'http://127.0.0.1:5000'; // Change to your deployed backend URL
+
+    async function fetchFolders() {
+        const res = await fetch(`${BACKEND_URL}/folders`);
+        const folders = await res.json();
+        const folderSelect = document.getElementById('folder-select');
+        folderSelect.innerHTML = '<option value="">/ (root)</option>';
+        folders.forEach(f => {
+            const opt = document.createElement('option');
+            opt.value = f;
+            opt.textContent = f;
+            folderSelect.appendChild(opt);
+        });
+    }
+
+    document.getElementById('create-post-form').onsubmit = async function(e) {
+        e.preventDefault();
+        const title = document.getElementById('title').value;
+        const date = document.getElementById('date').value;
+        const content = document.getElementById('content').value;
+        const folder = document.getElementById('new-folder').value.trim() || document.getElementById('folder-select').value;
+        const password = document.getElementById('password').value;
+        const resp = await fetch(`${BACKEND_URL}/posts`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title, date, folder, content, password })
+        });
+        if (resp.ok) {
+            alert('Post created!');
+            fetchFolders();
+            this.reset();
+        } else {
+            const err = await resp.json();
+            alert('Failed: ' + (err.error || 'Unknown error'));
+        }
+    };
+
+    fetchFolders();
+    </script>
+</body>
+</html> 
+</html> 
