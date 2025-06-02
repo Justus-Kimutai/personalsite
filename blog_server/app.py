@@ -232,4 +232,6 @@ def api_list_folders():
     return jsonify(folders)
 
 if __name__ == '__main__':
-    app.run(debug=True) 
+    # Bind to 0.0.0.0 and use the port from the environment variable
+    port = int(os.environ.get("PORT", 5000))  # Get port from Render environment
+    app.run(host="0.0.0.0", port=port, debug=False)  # Debug False for production

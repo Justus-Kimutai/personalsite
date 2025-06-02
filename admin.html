@@ -14,6 +14,11 @@
         .admin-container button { margin-top: 1rem; padding: 0.5rem 1.5rem; }
         .folder-row { display: flex; gap: 1rem; align-items: center; }
         .folder-row select, .folder-row input { flex: 1; }
+        .default-list { margin-top: 2.5rem; }
+        .default-list h3 { margin-bottom: 0.5rem; }
+        .default-item { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0; }
+        .default-path { font-size: 1rem; color: #333; }
+        .default-badge { color: green; font-size: 0.9em; margin-left: 0.5em; }
     </style>
 </head>
 <body>
@@ -41,6 +46,10 @@
             </label>
             <button type="submit">Create Post</button>
         </form>
+        <div class="default-list" id="default-list">
+            <h3>Set Default Blog Post</h3>
+            <div id="default-posts"></div>
+        </div>
     </div>
     <script>
     // Set your backend URL here
@@ -59,6 +68,44 @@
         });
     }
 
+    async function fetchDefaultPosts() {
+        const postsRes = await fetch(`${BACKEND_URL}/posts`);
+        const posts = await postsRes.json();
+        let defaultPath = null;
+        try {
+            const defRes = await fetch(`${BACKEND_URL}/posts/default`);
+            if (defRes.ok) {
+                const defPost = await defRes.json();
+                defaultPath = defPost.path || null;
+            }
+        } catch {}
+        const defaultPostsDiv = document.getElementById('default-posts');
+        defaultPostsDiv.innerHTML = '';
+        posts.forEach(post => {
+            const div = document.createElement('div');
+            div.className = 'default-item';
+            div.innerHTML = `<span class="default-path">${post.path}</span>` +
+                (defaultPath && post.path === defaultPath ? '<span class="default-badge">[Default]</span>' : '') +
+                `<button data-path="${post.path}">Set as Default</button>`;
+            div.querySelector('button').onclick = async function() {
+                const password = prompt('Enter admin password to set default:');
+                if (!password) return;
+                const resp = await fetch(`${BACKEND_URL}/posts/default`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ path: post.path, password })
+                });
+                if (resp.ok) {
+                    alert('Default post set!');
+                    fetchDefaultPosts();
+                } else {
+                    alert('Failed to set default.');
+                }
+            };
+            defaultPostsDiv.appendChild(div);
+        });
+    }
+
     document.getElementById('create-post-form').onsubmit = async function(e) {
         e.preventDefault();
         const title = document.getElementById('title').value;
@@ -74,6 +121,7 @@
         if (resp.ok) {
             alert('Post created!');
             fetchFolders();
+            fetchDefaultPosts();
             this.reset();
         } else {
             const err = await resp.json();
@@ -82,7 +130,7 @@
     };
 
     fetchFolders();
+    fetchDefaultPosts();
     </script>
 </body>
-</html> 
 </html> 

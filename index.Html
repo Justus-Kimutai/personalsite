@@ -43,7 +43,7 @@
                 <li class="nav__item"><a href="#services" class="nav__link">My services</a></li>
                 <li class="nav__item "><a href="#about" class="nav__link">About me</a></li>
                 <li class="nav__item "><a href="#footer" class="nav__link">Contact</a></li>
-                <li class="nav__item "><a href="./blog/psalms/chapter8.html" class="nav__link nav__link--blog">Blog</a></li>
+                <li class="nav__item "><a href="#" id="blog-link" class="nav__link nav__link--blog">Blog</a></li>
             </ul>
 
         </nav>
@@ -72,7 +72,7 @@
           <div class="service">
             <h3>Full-Stack Engineer</h3>
             <p>
-              I build, deploy, and maintain full-stack web applications with seamless user experiences and robust backend systems. I’m the founder and current CEO of <strong>Grace Dishes</strong> and have developed a variety of projects:
+              I build, deploy, and maintain full-stack web applications with seamless user experiences and robust backend systems. I'm the founder and current CEO of <strong>Grace Dishes</strong> and have developed a variety of projects:
             </p>
             <ul class="nav-list">
               <li><a href="https://gracedishes.co.ke" target="_blank">gracedishes.co.ke</a> – Founder & CEO</li>
@@ -146,8 +146,53 @@
 
     </footer>
 
+    <!-- Blog Modal -->
+    <div id="blog-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:9999; overflow:auto;">
+      <div id="blog-modal-content" style="max-width:800px; margin:3rem auto; background:#fff; border-radius:10px; box-shadow:0 4px 32px #0005; padding:0; position:relative;">
+        <button id="close-blog-modal" style="position:absolute; top:1rem; right:1rem; background:#16e0bd; color:#111; border:none; border-radius:50%; width:2.5rem; height:2.5rem; font-size:1.5rem; cursor:pointer;">&times;</button>
+        <div id="blog-modal-loader" style="padding:3rem; text-align:center; font-size:1.5rem;">Loading blog...</div>
+        <iframe id="blog-modal-iframe" style="width:100%; min-height:80vh; border:none; display:none;"></iframe>
+      </div>
+    </div>
+
     <script src="/app.js"></script>
    
+    <script>
+    const BLOG_BACKEND_URL = 'http://127.0.0.1:5000'; // Change to your deployed backend URL
+    const blogLink = document.getElementById('blog-link');
+    const blogModal = document.getElementById('blog-modal');
+    const blogModalLoader = document.getElementById('blog-modal-loader');
+    const blogModalIframe = document.getElementById('blog-modal-iframe');
+    const closeBlogModal = document.getElementById('close-blog-modal');
+
+    blogLink.addEventListener('click', async function(e) {
+      e.preventDefault();
+      blogModal.style.display = 'block';
+      blogModalLoader.style.display = 'block';
+      blogModalIframe.style.display = 'none';
+      // Fetch the default blog post
+      try {
+        const res = await fetch(`${BLOG_BACKEND_URL}/posts/default`);
+        if (!res.ok) throw new Error('No default blog set');
+        const data = await res.json();
+        // Create a blob URL for the HTML content
+        const blob = new Blob([data.content], {type: 'text/html'});
+        const url = URL.createObjectURL(blob);
+        blogModalIframe.src = url;
+        blogModalIframe.onload = () => {
+          blogModalLoader.style.display = 'none';
+          blogModalIframe.style.display = 'block';
+        };
+      } catch (err) {
+        blogModalLoader.textContent = 'Failed to load blog: ' + err.message;
+      }
+    });
+
+    closeBlogModal.addEventListener('click', function() {
+      blogModal.style.display = 'none';
+      blogModalIframe.src = '';
+    });
+    </script>
 </body>
 
 </html>
