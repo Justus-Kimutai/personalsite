@@ -198,7 +198,27 @@ def api_create_post():
     html_content = HTML_TEMPLATE.format(title=title, body=body, date=date)
     with open(file_path, 'w', encoding='utf-8') as f:
         f.write(html_content)
-    return jsonify({'message': 'Post created', 'path': os.path.relpath(file_path, POSTS_DIR).replace('\\', '/')})
+
+    # --- Update _redirects file ---
+    # Compute the pretty URL and the actual file path
+    rel_post_path = os.path.relpath(file_path, POSTS_DIR).replace('\\', '/').replace('\\', '/')
+    pretty_url = f"/blog/{rel_post_path[:-5]}"  # remove .html
+    actual_url = f"/blog_server/posts/{rel_post_path}"
+    redirects_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '_redirects'))
+    # Read existing redirects
+    try:
+        with open(redirects_path, 'r', encoding='utf-8') as f:
+            lines = f.read().splitlines()
+    except FileNotFoundError:
+        lines = []
+    redirect_line = f"{pretty_url} {actual_url} 200"
+    if redirect_line not in lines:
+        lines.append(redirect_line)
+        with open(redirects_path, 'w', encoding='utf-8') as f:
+            f.write('\n'.join(lines) + '\n')
+    # --- End update _redirects ---
+
+    return jsonify({'message': 'Post created', 'path': rel_post_path})
 
 @app.route('/posts/default', methods=['GET'])
 def api_get_default_post():

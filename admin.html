@@ -48,6 +48,7 @@
         </form>
         <div class="default-list" id="default-list">
             <h3>Set Default Blog Post</h3>
+            <input type="text" id="default-search" placeholder="Search posts..." style="width:100%;margin-bottom:0.5rem;">
             <div id="default-posts"></div>
         </div>
     </div>
@@ -55,12 +56,16 @@
     // Set your backend URL here
     const BACKEND_URL = 'https://personalsite-nj0q.onrender.com'; // Change to your deployed backend URL
 
+    let allPosts = [];
+    let allFolders = [];
+    let defaultPath = null;
+
     async function fetchFolders() {
         const res = await fetch(`${BACKEND_URL}/folders`);
-        const folders = await res.json();
+        allFolders = await res.json();
         const folderSelect = document.getElementById('folder-select');
         folderSelect.innerHTML = '<option value="">/ (root)</option>';
-        folders.forEach(f => {
+        allFolders.forEach(f => {
             const opt = document.createElement('option');
             opt.value = f;
             opt.textContent = f;
@@ -70,8 +75,7 @@
 
     async function fetchDefaultPosts() {
         const postsRes = await fetch(`${BACKEND_URL}/posts`);
-        const posts = await postsRes.json();
-        let defaultPath = null;
+        allPosts = await postsRes.json();
         try {
             const defRes = await fetch(`${BACKEND_URL}/posts/default`);
             if (defRes.ok) {
@@ -79,32 +83,82 @@
                 defaultPath = defPost.path || null;
             }
         } catch {}
+        renderDefaultPosts();
+    }
+
+    function groupPostsByFolder(posts) {
+        const grouped = { '/': [] };
+        posts.forEach(post => {
+            const parts = post.path.split('/');
+            if (parts.length > 1) {
+                const folder = parts.slice(0, -1).join('/');
+                if (!grouped[folder]) grouped[folder] = [];
+                grouped[folder].push(post);
+            } else {
+                grouped['/'].push(post);
+            }
+        });
+        return grouped;
+    }
+
+    function renderDefaultPosts(filter = '') {
         const defaultPostsDiv = document.getElementById('default-posts');
         defaultPostsDiv.innerHTML = '';
-        posts.forEach(post => {
-            const div = document.createElement('div');
-            div.className = 'default-item';
-            div.innerHTML = `<span class="default-path">${post.path}</span>` +
-                (defaultPath && post.path === defaultPath ? '<span class="default-badge">[Default]</span>' : '') +
-                `<button data-path="${post.path}">Set as Default</button>`;
-            div.querySelector('button').onclick = async function() {
-                const password = prompt('Enter admin password to set default:');
-                if (!password) return;
-                const resp = await fetch(`${BACKEND_URL}/posts/default`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ path: post.path, password })
+        // Filter posts by search
+        const filteredPosts = allPosts.filter(post => post.path.toLowerCase().includes(filter.toLowerCase()) || (post.title && post.title.toLowerCase().includes(filter.toLowerCase())));
+        const grouped = groupPostsByFolder(filteredPosts);
+        // Show root posts first
+        if (grouped['/'] && grouped['/'].length) {
+            const rootDiv = document.createElement('div');
+            rootDiv.innerHTML = `<strong>/ (root)</strong>`;
+            grouped['/'].forEach(post => {
+                rootDiv.appendChild(createPostItem(post));
+            });
+            defaultPostsDiv.appendChild(rootDiv);
+        }
+        // Show folders
+        allFolders.forEach(folder => {
+            if (grouped[folder] && grouped[folder].length) {
+                const folderSection = document.createElement('details');
+                // folderSection.open = true; // Hide by default
+                const summary = document.createElement('summary');
+                summary.textContent = folder;
+                folderSection.appendChild(summary);
+                grouped[folder].forEach(post => {
+                    folderSection.appendChild(createPostItem(post));
                 });
-                if (resp.ok) {
-                    alert('Default post set!');
-                    fetchDefaultPosts();
-                } else {
-                    alert('Failed to set default.');
-                }
-            };
-            defaultPostsDiv.appendChild(div);
+                defaultPostsDiv.appendChild(folderSection);
+            }
         });
     }
+
+    function createPostItem(post) {
+        const div = document.createElement('div');
+        div.className = 'default-item';
+        div.innerHTML = `<span class="default-path">${post.path}</span>` +
+            (defaultPath && post.path === defaultPath ? '<span class="default-badge">[Default]</span>' : '') +
+            `<button data-path="${post.path}">Set as Default</button>`;
+        div.querySelector('button').onclick = async function() {
+            const password = prompt('Enter admin password to set default:');
+            if (!password) return;
+            const resp = await fetch(`${BACKEND_URL}/posts/default`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ path: post.path, password })
+            });
+            if (resp.ok) {
+                alert('Default post set!');
+                fetchDefaultPosts();
+            } else {
+                alert('Failed to set default.');
+            }
+        };
+        return div;
+    }
+
+    document.getElementById('default-search').addEventListener('input', function() {
+        renderDefaultPosts(this.value);
+    });
 
     document.getElementById('create-post-form').onsubmit = async function(e) {
         e.preventDefault();
