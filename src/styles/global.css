@@ -1,0 +1,239 @@
+/* ============================================================
+   Design tokens
+   ============================================================ */
+:root {
+  /* Brand accent — carried over from the old site's teal, kept as
+     the one saturated color against a new soft, muted background. */
+  --clr-accent: #16e0bd;
+  --clr-accent-dark: #0fae92;
+  --clr-accent-soft: #d9f8f1;
+
+  /* Neutrals */
+  --clr-ink: #14181a;
+  --clr-ink-soft: #4a5559;
+  --clr-bg: #f3f7f5;
+  --clr-bg-alt: #eaf3ef;
+  --clr-surface: #ffffff;
+  --clr-border: #dbe6e1;
+
+  /* Decorative blob colors (soft, low-saturation, blurred) */
+  --clr-blob-mint: #b9ecdd;
+  --clr-blob-peach: #ffd9c7;
+  --clr-blob-lilac: #e2d9ff;
+
+  /* Typography */
+  --ff-display: 'Space Grotesk', 'Source Sans Pro', sans-serif;
+  --ff-body: 'Inter', 'Source Sans Pro', sans-serif;
+  --ff-mono: 'Source Code Pro', monospace;
+
+  --fs-h1: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+  --fs-h2: clamp(1.75rem, 2vw + 1rem, 2.5rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+
+  /* Spacing scale */
+  --sp-1: 0.5rem;
+  --sp-2: 1rem;
+  --sp-3: 1.5rem;
+  --sp-4: 2.5rem;
+  --sp-5: 4rem;
+  --sp-6: 6rem;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+
+  --bs: 0 8px 24px rgba(20, 24, 26, 0.08), 0 2px 6px rgba(20, 24, 26, 0.06);
+  --max-width: 1180px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --clr-ink: #eef4f2;
+    --clr-ink-soft: #aab8b4;
+    --clr-bg: #0f1513;
+    --clr-bg-alt: #131a18;
+    --clr-surface: #17201d;
+    --clr-border: #26332e;
+    --clr-accent-soft: #16332c;
+    --clr-blob-mint: #123d33;
+    --clr-blob-peach: #3a2a20;
+    --clr-blob-lilac: #241f38;
+  }
+}
+
+/* ============================================================
+   Reset
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--clr-bg);
+  color: var(--clr-ink);
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.1;
+  font-family: var(--ff-display);
+}
+
+h1 {
+  font-size: var(--fs-h1);
+}
+h2 {
+  font-size: var(--fs-h2);
+}
+h3 {
+  font-size: var(--fs-h3);
+}
+
+p {
+  margin: 0;
+}
+
+::selection {
+  background: var(--clr-accent);
+  color: #06201b;
+}
+
+:focus-visible {
+  outline: 2px solid var(--clr-accent-dark);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   Layout helpers
+   ============================================================ */
+.wrap {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--sp-2);
+}
+
+.section {
+  padding-block: var(--sp-6);
+  position: relative;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--ff-mono);
+  font-size: var(--fs-small);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clr-accent-dark);
+  margin-bottom: var(--sp-1);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  background: var(--clr-ink);
+  color: var(--clr-bg);
+  padding: 0.85em 1.6em;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: var(--fs-small);
+  letter-spacing: 0.03em;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  background: var(--clr-accent-dark);
+  color: #06201b;
+}
+
+.btn--ghost {
+  background: transparent;
+  border: 1.5px solid var(--clr-border);
+  color: var(--clr-ink);
+}
+
+.btn--ghost:hover {
+  background: var(--clr-surface);
+  border-color: var(--clr-accent);
+  color: var(--clr-ink);
+}
+
+/* ============================================================
+   Grain + blob background system (site-wide, behind everything)
+   ============================================================ */
+.grain-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.blob--mint {
+  background: var(--clr-blob-mint);
+}
+.blob--peach {
+  background: var(--clr-blob-peach);
+}
+.blob--lilac {
+  background: var(--clr-blob-lilac);
+}
+
+/* Ensure real content always sits above the decorative layers */
+header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   Motion preference
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

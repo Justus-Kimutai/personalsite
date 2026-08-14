@@ -1,0 +1,69 @@
+---
+import SocialRail from './SocialRail.astro';
+---
+
+<footer class="site-footer" id="footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="eyebrow">Get in touch</p>
+      <a href="mailto:kiprotichj65@gmail.com" class="site-footer__email">
+        kiprotichj65@gmail.com
+      </a>
+    </div>
+
+    <SocialRail />
+  </div>
+
+  <div class="wrap site-footer__bottom">
+    <p>&copy; {new Date().getFullYear()} Justus Kimutai. Built with Astro.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--clr-ink);
+    color: var(--clr-bg);
+    margin-top: var(--sp-5);
+  }
+
+  .site-footer__inner {
+    padding-block: var(--sp-5) var(--sp-3);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+  }
+
+  .site-footer__email {
+    display: inline-block;
+    margin-top: 0.4em;
+    font-family: var(--ff-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--clr-bg);
+  }
+
+  .site-footer__email:hover {
+    color: var(--clr-accent);
+  }
+
+  .site-footer :global(.social-rail__link) {
+    background: transparent;
+    border-color: color-mix(in srgb, var(--clr-bg) 25%, transparent);
+    color: var(--clr-bg);
+  }
+
+  .site-footer :global(.social-rail__link:hover) {
+    color: var(--clr-accent);
+    border-color: var(--clr-accent);
+  }
+
+  .site-footer__bottom {
+    padding-block: var(--sp-2);
+    border-top: 1px solid color-mix(in srgb, var(--clr-bg) 15%, transparent);
+    font-size: var(--fs-small);
+    color: color-mix(in srgb, var(--clr-bg) 65%, transparent);
+  }
+</style>

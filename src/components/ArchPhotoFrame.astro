@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+}
+
+const { image, alt } = Astro.props;
+---
+
+<div class="arch-frame">
+  <svg
+    class="arch-frame__squiggle"
+    viewBox="0 0 320 340"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M40 180c0-77 63-140 140-140s140 63 140 140-63 140-140 140c-40 0-76-17-101-44"
+      stroke="var(--clr-accent)"
+      stroke-width="2"
+      stroke-linecap="round"
+    ></path>
+    <circle cx="39" cy="176" r="7" fill="none" stroke="var(--clr-accent)" stroke-width="2"></circle>
+  </svg>
+
+  <div class="arch-frame__photo">
+    <Image src={image} alt={alt} width={520} height={640} />
+  </div>
+</div>
+
+<style>
+  .arch-frame {
+    position: relative;
+    width: min(320px, 78vw);
+    margin-inline: auto;
+  }
+
+  .arch-frame__squiggle {
+    position: absolute;
+    inset: -10% -14%;
+    width: 128%;
+    height: 128%;
+    z-index: 0;
+  }
+
+  .arch-frame__photo {
+    position: relative;
+    z-index: 1;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 50% 50% 12px 12px / 38% 38% 0 0;
+    box-shadow: var(--bs);
+    background: var(--clr-surface);
+  }
+
+  .arch-frame__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+</style>

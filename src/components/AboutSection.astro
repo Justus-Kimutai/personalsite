@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import aboutPhoto from '../assets/about-photo.png';
+---
+
+<section class="section about" id="about">
+  <div class="wrap about__grid">
+    <div class="about__photo">
+      <Image src={aboutPhoto} alt="Justus Kimutai" width={480} height={560} />
+    </div>
+
+    <div class="about__copy">
+      <p class="eyebrow">Who am I</p>
+      <h2>A bit about me</h2>
+
+      <p class="about__lede">
+        I was born in 2002 and raised in a God-fearing family, Founder and
+        CEO of <strong>Gracedishes company</strong> and
+        <strong>Ebenezer Softwares company</strong>.
+        <a href="/resume.pdf" target="_blank" rel="noopener" class="about__resume">Check out my C.V</a>
+      </p>
+
+      <p>
+        After graduating high school, I joined university to pursue a BSc
+        in Software Engineering — I'm done with my 4-year course, and now
+        working at Gracedishes as CEO while I await graduation in December.
+      </p>
+
+      <p>
+        When I'm not coding, I'm probably playing drums,
+        <a href="https://www.youtube.com/watch?v=nsLuAhTqaac" target="_blank" rel="noopener">watching Apostle Kimani Williams</a>,
+        hanging out with my Christian friends, or messing around with Photoshop.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: var(--sp-5);
+    align-items: center;
+  }
+
+  .about__photo :global(img) {
+    width: 100%;
+    border-radius: var(--radius-md);
+    box-shadow: var(--bs);
+  }
+
+  .about__copy p {
+    color: var(--clr-ink-soft);
+    margin-top: var(--sp-2);
+    max-width: 60ch;
+  }
+
+  .about__lede {
+    font-size: 1.1rem;
+    color: var(--clr-ink) !important;
+  }
+
+  .about__resume {
+    display: inline-block;
+    margin-left: 0.5em;
+    font-weight: 600;
+    color: var(--clr-accent-dark);
+  }
+
+  .about__copy a {
+    color: var(--clr-accent-dark);
+  }
+
+  @media (max-width: 800px) {
+    .about__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about__photo {
+      max-width: 320px;
+      margin-inline: auto;
+    }
+  }
+</style>

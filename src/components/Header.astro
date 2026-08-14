@@ -1,0 +1,243 @@
+---
+const navLinks = [
+  { href: '/#home', label: 'Home' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#projects', label: 'Projects' },
+  { href: '/#about', label: 'About' },
+  { href: '/blog', label: 'Blog' },
+];
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="logo" aria-label="Justus Kimutai — home">
+      <span class="logo__mark">JK</span>
+      <span class="logo__word">Kimutai</span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      data-nav-toggle
+    >
+      <span></span>
+    </button>
+
+    <nav class="nav" data-nav>
+      <ul class="nav__list">
+        {
+          navLinks.map((link) => (
+            <li>
+              <a href={link.href} class="nav__link" data-nav-link>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="/resume.pdf" target="_blank" rel="noopener" class="btn btn--sm">
+        Download CV
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--clr-bg) 78%, transparent);
+    border-bottom: 1px solid var(--clr-border);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--sp-2);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    text-decoration: none;
+    font-family: var(--ff-display);
+    font-weight: 700;
+    color: var(--clr-ink);
+  }
+
+  .logo__mark {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--clr-ink);
+    color: var(--clr-accent);
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+  }
+
+  .btn--sm {
+    padding: 0.6em 1.3em;
+    font-size: var(--fs-small);
+  }
+
+  .nav-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+
+  .nav-toggle span,
+  .nav-toggle span::before,
+  .nav-toggle span::after {
+    display: block;
+    width: 1.5rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--clr-ink);
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  .nav-toggle span {
+    position: relative;
+  }
+  .nav-toggle span::before,
+  .nav-toggle span::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+  .nav-toggle span::before {
+    top: -7px;
+  }
+  .nav-toggle span::after {
+    top: 7px;
+  }
+
+  .nav-toggle[aria-expanded='true'] span {
+    background: transparent;
+  }
+  .nav-toggle[aria-expanded='true'] span::before {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .nav-toggle[aria-expanded='true'] span::after {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+  }
+
+  .nav__list {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav__link {
+    text-decoration: none;
+    color: var(--clr-ink-soft);
+    font-weight: 500;
+    font-size: var(--fs-small);
+    letter-spacing: 0.02em;
+    transition: color 0.2s ease;
+  }
+
+  .nav__link:hover {
+    color: var(--clr-accent-dark);
+  }
+
+  @media (max-width: 720px) {
+    .nav-toggle {
+      display: grid;
+    }
+
+    .nav {
+      position: fixed;
+      inset: 4.5rem 1rem auto 1rem;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--sp-2);
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      padding: var(--sp-3);
+      box-shadow: var(--bs);
+      transform: translateY(-12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+
+    .nav[data-open='true'] {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav__list {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--sp-2);
+    }
+
+    .btn--sm {
+      align-self: flex-start;
+    }
+  }
+
+  @media (min-width: 721px) {
+    .nav-toggle {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+
+  if (toggle && nav) {
+    const closeNav = () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      nav.removeAttribute('data-open');
+    };
+
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.getAttribute('data-open') === 'true';
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+      if (isOpen) {
+        nav.removeAttribute('data-open');
+      } else {
+        nav.setAttribute('data-open', 'true');
+      }
+    });
+
+    nav.querySelectorAll('[data-nav-link]').forEach((link) => {
+      link.addEventListener('click', closeNav);
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as Node;
+      if (!nav.contains(target) && !toggle.contains(target)) {
+        closeNav();
+      }
+    });
+  }
+</script>

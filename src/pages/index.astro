@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import ServicesSection from '../components/ServicesSection.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import ToolsCarousel from '../components/ToolsCarousel.astro';
+import AboutSection from '../components/AboutSection.astro';
+import LogoStrip from '../components/LogoStrip.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Justus Kimutai — Software Engineer">
+  <Header />
+  <main>
+    <Hero />
+    <ServicesSection />
+    <ProjectsSection />
+    <ToolsCarousel />
+    <AboutSection />
+  </main>
+  <LogoStrip />
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,101 @@
+---
+const ventures = [
+  { href: 'https://gracedishes.co.ke', label: 'gracedishes.co.ke', tag: 'Founder & CEO' },
+  { href: 'https://kaptagatspringswater.co.ke', label: 'kaptagatspringswater.co.ke' },
+  { href: 'https://ksucu-mc.co.ke', label: 'ksucu-mc.co.ke' },
+  { href: 'https://elgeyomarakwetyouthbunge.co.ke', label: 'elgeyomarakwetyouthbunge.co.ke', tag: 'Non-fullstack' },
+  { href: 'https://danley.co.ke', label: 'danley.co.ke', tag: 'Non-fullstack' },
+  { href: 'https://github.com/Justus-Kimutai', label: '60+ more projects on GitHub' },
+];
+---
+
+<section class="section services" id="services">
+  <div class="wrap">
+    <p class="eyebrow">What I do</p>
+    <h2>Full&#8209;Stack Engineer</h2>
+
+    <div class="services__grid">
+      <p class="services__blurb">
+        I build, deploy, and maintain full-stack web applications with
+        seamless user experiences and robust backend systems. I'm the
+        founder and current CEO of <strong>Grace Dishes</strong>, and have
+        developed a variety of projects:
+      </p>
+
+      <ul class="services__list">
+        {
+          ventures.map((v) => (
+            <li>
+              <a href={v.href} target="_blank" rel="noopener noreferrer">
+                {v.label}
+              </a>
+              {v.tag && <span class="services__tag">{v.tag}</span>}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--sp-5);
+    margin-top: var(--sp-4);
+    align-items: start;
+  }
+
+  .services__blurb {
+    font-size: 1.1rem;
+    color: var(--clr-ink-soft);
+    max-width: 42ch;
+  }
+
+  .services__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--sp-1);
+  }
+
+  .services__list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6em;
+    flex-wrap: wrap;
+    padding: 0.9em 1.1em;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .services__list a {
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--clr-ink);
+  }
+
+  .services__list a:hover {
+    color: var(--clr-accent-dark);
+  }
+
+  .services__tag {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--clr-accent-dark);
+    background: var(--clr-accent-soft);
+    padding: 0.2em 0.6em;
+    border-radius: 999px;
+  }
+
+  @media (max-width: 800px) {
+    .services__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

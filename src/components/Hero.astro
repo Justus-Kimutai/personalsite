@@ -1,0 +1,103 @@
+---
+import ArchPhotoFrame from './ArchPhotoFrame.astro';
+import SpinningBadge from './SpinningBadge.astro';
+import SocialRail from './SocialRail.astro';
+import portrait from '../assets/kimutai-portrait.png';
+---
+
+<section class="hero" id="home">
+  <div class="blob blob--mint" style="width: 420px; height: 420px; top: -120px; right: -140px;"></div>
+  <div class="blob blob--peach" style="width: 260px; height: 260px; bottom: -60px; left: -80px;"></div>
+
+  <div class="wrap hero__inner">
+    <SocialRail class="hero__social" />
+
+    <div class="hero__photo">
+      <ArchPhotoFrame image={portrait} alt="Portrait of Justus Kimutai" />
+      <div class="hero__badge">
+        <SpinningBadge text="LET'S BUILD SOMETHING" />
+      </div>
+    </div>
+
+    <p class="eyebrow">Hi, I am</p>
+    <h1 class="hero__name">
+      Justus Kimuta<span class="hero__accent-letter">i</span>
+    </h1>
+    <p class="hero__role">Software Engineer &#47;&#47; Founder, Grace Dishes</p>
+
+    <div class="hero__cta">
+      <a href="#services" class="btn">See what I do</a>
+      <a href="mailto:kiprotichj65@gmail.com" class="btn btn--ghost">Contact me</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--sp-5) var(--sp-6);
+    overflow: hidden;
+  }
+
+  .hero__inner {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--sp-2);
+  }
+
+  .hero__social {
+    position: absolute;
+    left: 0;
+    top: 40%;
+    flex-direction: column;
+  }
+
+  .hero__photo {
+    position: relative;
+    margin-bottom: var(--sp-2);
+  }
+
+  .hero__badge {
+    position: absolute;
+    right: -6px;
+    bottom: 6px;
+  }
+
+  .hero__name {
+    font-weight: 700;
+  }
+
+  .hero__accent-letter {
+    background: linear-gradient(120deg, var(--clr-accent-dark), var(--clr-accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero__role {
+    font-family: var(--ff-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: var(--fs-small);
+    color: var(--clr-ink-soft);
+    margin-top: var(--sp-1);
+  }
+
+  .hero__cta {
+    display: flex;
+    gap: var(--sp-2);
+    margin-top: var(--sp-3);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  @media (max-width: 720px) {
+    .hero__social {
+      position: static;
+      flex-direction: row;
+      justify-content: center;
+      margin-bottom: var(--sp-2);
+    }
+  }
+</style>

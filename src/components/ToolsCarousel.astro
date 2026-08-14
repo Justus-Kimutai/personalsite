@@ -1,0 +1,83 @@
+---
+const tools = [
+  'JavaScript', 'React', 'Node.js', 'Vite', 'Next.js', 'Cloudflare',
+  'Linux', 'Postman', 'Tailwind', 'Python', 'Git', 'GitHub', 'Figma',
+  'Adobe Suite', 'VS Code',
+];
+// Doubled for a seamless loop — same technique the old app.js used.
+const looped = [...tools, ...tools];
+---
+
+<section class="section tools" aria-label="Tools I use">
+  <div class="wrap">
+    <p class="eyebrow">Tools I use</p>
+  </div>
+
+  <div class="tools__viewport" data-tools-viewport>
+    <div class="tools__track" data-tools-track>
+      {
+        looped.map((tool) => (
+          <span class="tool-pill">{tool}</span>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .tools {
+    padding-block: var(--sp-4) var(--sp-5);
+  }
+
+  .tools__viewport {
+    overflow: hidden;
+    margin-top: var(--sp-2);
+    mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  }
+
+  .tools__track {
+    display: flex;
+    gap: 0.75rem;
+    width: max-content;
+    padding-inline: var(--sp-2);
+  }
+
+  .tool-pill {
+    flex: none;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-small);
+    color: var(--clr-ink-soft);
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: 999px;
+    padding: 0.6em 1.2em;
+    white-space: nowrap;
+  }
+</style>
+
+<script>
+  const viewport = document.querySelector<HTMLElement>('[data-tools-viewport]');
+  const track = document.querySelector<HTMLElement>('[data-tools-track]');
+
+  if (viewport && track) {
+    let offset = 0;
+    let speed = 0.6;
+    let halfWidth = track.scrollWidth / 2;
+
+    const recalc = () => {
+      halfWidth = track.scrollWidth / 2;
+    };
+    window.addEventListener('resize', recalc);
+
+    const tick = () => {
+      offset += speed;
+      if (offset >= halfWidth) offset -= halfWidth;
+      track.style.transform = `translateX(${-offset}px)`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+
+    viewport.addEventListener('mouseenter', () => (speed = 0));
+    viewport.addEventListener('mouseleave', () => (speed = 0.6));
+  }
+</script>

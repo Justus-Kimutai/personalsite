@@ -1,0 +1,116 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const allPosts = await getCollection('blog');
+
+const sorted = allPosts.slice().sort((a, b) => {
+  const aTime = a.data.date ? a.data.date.getTime() : -Infinity;
+  const bTime = b.data.date ? b.data.date.getTime() : -Infinity;
+  return bTime - aTime;
+});
+
+const dateFormatter = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout title="Blog — Justus Kimutai" description="Reflections and reading notes, posted here as they're written.">
+  <Header />
+  <main>
+    <section class="section blog-hero">
+      <div class="wrap">
+        <p class="eyebrow">Writing</p>
+        <h1>Blog</h1>
+        <p class="blog-hero__lede">Reflections and reading notes, migrated from the old blog.</p>
+      </div>
+    </section>
+
+    <section class="section blog-list">
+      <div class="wrap">
+        <div class="blog-grid">
+          {
+            sorted.map((post) => (
+              <a class="post-card" href={`/blog/${post.id}/`}>
+                <span class="post-card__category">{post.data.category}</span>
+                <h2>{post.data.title}</h2>
+                {post.data.date && (
+                  <time class="post-card__date" datetime={post.data.date.toISOString()}>
+                    {dateFormatter.format(post.data.date)}
+                  </time>
+                )}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .blog-hero {
+    padding-bottom: var(--sp-3);
+  }
+
+  .blog-hero__lede {
+    margin-top: var(--sp-2);
+    color: var(--clr-ink-soft);
+    max-width: 46ch;
+  }
+
+  .blog-list {
+    padding-top: 0;
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--sp-3);
+  }
+
+  .post-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-3);
+    text-decoration: none;
+    color: var(--clr-ink);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--bs);
+  }
+
+  .post-card__category {
+    display: inline-block;
+    align-self: flex-start;
+    font-family: var(--ff-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--clr-accent-dark);
+    background: var(--clr-bg-alt);
+    padding: 0.25em 0.75em;
+    border-radius: 999px;
+  }
+
+  .post-card h2 {
+    font-size: 1.25rem;
+  }
+
+  .post-card__date {
+    font-size: var(--fs-small);
+    color: var(--clr-ink-soft);
+  }
+</style>

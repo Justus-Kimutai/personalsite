@@ -1,0 +1,65 @@
+---
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className = '' } = Astro.props;
+const id = `badge-path-${Math.random().toString(36).slice(2, 8)}`;
+// Repeat with a bullet separator so the ring reads continuously.
+const ringText = `${text} • ${text} • `;
+---
+
+<div class={`spinning-badge ${className}`} aria-hidden="true">
+  <svg class="spinning-badge__ring" viewBox="0 0 120 120">
+    <path id={id} d="M 60,60 m -46,0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0" fill="none"></path>
+    <text font-size="9.5" letter-spacing="1.5" fill="var(--clr-ink)">
+      <textPath href={`#${id}`} startOffset="0%">{ringText}</textPath>
+    </text>
+  </svg>
+  <span class="spinning-badge__dot">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--clr-bg)" stroke-width="2">
+      <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  </span>
+</div>
+
+<style>
+  .spinning-badge {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    display: grid;
+    place-items: center;
+  }
+
+  .spinning-badge__ring {
+    width: 100%;
+    height: 100%;
+    animation: spin 14s linear infinite;
+  }
+
+  .spinning-badge__dot {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--clr-ink);
+    display: grid;
+    place-items: center;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spinning-badge__ring {
+      animation: none;
+    }
+  }
+</style>
