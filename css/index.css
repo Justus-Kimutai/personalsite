@@ -273,6 +273,7 @@ section{
         display: grid;
         width: min-content;
         margin: 0 auto;
+        padding-top: calc(10vh + 2em);
         grid-column-gap: 1em;
         grid-template-areas:
             "img title"
