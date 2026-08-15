@@ -1,10 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import savedSouls from '../assets/projects/saved-souls.png';
-import mpesaStk from '../assets/projects/mpesa-stk-push.png';
-import connectFour from '../assets/projects/connect-four.png';
-import todo from '../assets/projects/todo.png';
 
 interface Project {
   title: string;
@@ -17,67 +13,63 @@ interface Project {
 
 const projects: Project[] = [
   {
+    title: 'Grace Dishes',
+    description: 'Food ordering and delivery platform in Kenya, with a website plus separate Play Store apps for customers, riders, vendors, and affiliates. Founded and run as CEO, not just built.',
+    tech: ['E-commerce', 'Android'],
+    live: 'https://gracedishes.co.ke',
+  },
+  {
     title: 'ITWASCO Website',
     description: 'Client site built with Astro and a Supabase backend, deployed and actively maintained.',
     tech: ['Astro', 'Supabase', 'TypeScript'],
     github: 'https://github.com/Justus-Kimutai/itwasco-website',
-    live: 'https://itwasco-website.vercel.app',
+    live: 'https://itwasco.or.ke',
   },
   {
     title: 'KSUCU-MC Platform',
-    description: "Backend for Kisii University Christian Union Main Campus' website — members, events, and content.",
+    description: "Backend for Kisii University Christian Union Main Campus' website, covering members, events, and content.",
     tech: ['Node.js', 'Express'],
     github: 'https://github.com/Justus-Kimutai/KSUCU-MC-BACKEND',
     live: 'https://ksucu-mc.co.ke',
   },
   {
-    title: 'Saved Souls',
-    description: 'Full-stack app for tracking and following up with people reached through evangelism outreach.',
-    tech: ['Node.js', 'JavaScript'],
-    github: 'https://github.com/Justus-Kimutai/saved_souls',
-    live: 'https://ksucu-mc-saved-souls.netlify.app',
-    image: savedSouls,
+    title: 'Ubossify',
+    description:
+      "Kenya's Shopify-integrated dropshipping platform that connects sellers with 100+ verified local suppliers and handles sourcing and nationwide fulfillment, so they can launch a store with no upfront inventory cost. Built from scratch.",
+    tech: ['Shopify', 'E-commerce', 'Dropshipping'],
+    live: 'https://ubossify.com',
   },
   {
-    title: 'M-Pesa STK Push Integration',
-    description: 'Node.js service integrating Safaricom’s M-Pesa STK Push API for mobile payment prompts.',
-    tech: ['Node.js', 'M-Pesa API'],
-    github: 'https://github.com/Justus-Kimutai/node_mpesa_payment',
-    image: mpesaStk,
-  },
-  {
-    title: 'Real-Time Currency Exchange',
-    description: 'A Python app showing live currency exchange rates for any pair of currencies.',
-    tech: ['Python'],
-    github: 'https://github.com/Justus-Kimutai/RealTimeExchangeRate',
+    title: 'Kasap Butchery',
+    description: 'A small-business storefront site with product listings and contact/ordering info for a Kenyan butchery.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    live: 'https://kasapbutchery.co.ke',
   },
   {
     title: 'SkyPoint Toner',
-    description: 'A small-business storefront site — product listings, admin tools, and contact pages.',
+    description: 'A small-business storefront site with product listings, admin tools, and contact pages.',
     tech: ['HTML', 'CSS', 'JavaScript'],
     github: 'https://github.com/Justus-Kimutai/skypointToner',
+    live: 'https://skypoint.co.ke',
   },
   {
-    title: 'Connect Four',
-    description: 'A real-time multiplayer Connect Four game built to practice game-state logic and sockets.',
-    tech: ['JavaScript'],
-    live: 'https://connectfourcaptain.netlify.app',
-    image: connectFour,
+    title: 'Coast Light General Enterprises',
+    description: 'Client site for a Mombasa-based industrial and construction supply company, with a service catalog and WhatsApp/M-Pesa contact options.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    live: 'https://coastlight.co.ke',
   },
   {
-    title: 'To-Do App',
-    description: 'A task manager bundled with Webpack, exploring build tooling from scratch.',
-    tech: ['JavaScript', 'Webpack'],
-    github: 'https://github.com/Justus-Kimutai/toDo',
-    live: 'https://captaintodo.netlify.app',
-    image: todo,
+    title: 'PureBorn',
+    description: 'E-commerce site for an eco-conscious baby care brand, selling certified organic diapers, wipes, and training pants. Contributed as part of the build team, not solo.',
+    tech: ['E-commerce'],
+    live: 'https://pureborn.com',
   },
 ];
 ---
 
-<section class="section projects" id="projects">
+<section class="section projects" id="portfolio">
   <div class="wrap">
-    <p class="eyebrow">My work</p>
+    <p class="eyebrow">Portfolio</p>
     <h2>Selected projects</h2>
 
     <div class="projects__grid">
@@ -88,28 +80,18 @@ const projects: Project[] = [
               {p.image ? (
                 <Image src={p.image} alt={`${p.title} screenshot`} width={480} height={300} />
               ) : (
-                <span class="project-card__initial" aria-hidden="true">
-                  {p.title.charAt(0)}
-                </span>
+                <div class="project-card__placeholder" aria-hidden="true">
+                  <span class="project-card__placeholder-badge">{p.title.charAt(0)}</span>
+                </div>
               )}
             </div>
             <div class="project-card__body">
               <h3>{p.title}</h3>
               <p>{p.description}</p>
-              <ul class="project-card__tech">
-                {p.tech.map((t) => (
-                  <li>{t}</li>
-                ))}
-              </ul>
               <div class="project-card__links">
                 {p.live && (
                   <a href={p.live} target="_blank" rel="noopener noreferrer">
                     Live site &rarr;
-                  </a>
-                )}
-                {p.github && (
-                  <a href={p.github} target="_blank" rel="noopener noreferrer">
-                    GitHub &rarr;
                   </a>
                 )}
               </div>
@@ -127,6 +109,7 @@ const projects: Project[] = [
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: var(--sp-3);
     margin-top: var(--sp-4);
+    align-items: stretch;
   }
 
   .project-card {
@@ -136,12 +119,15 @@ const projects: Project[] = [
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 100%;
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--clr-ink) 5%, transparent);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
 
   .project-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--bs);
+    border-color: var(--clr-accent);
   }
 
   .project-card__media {
@@ -157,41 +143,55 @@ const projects: Project[] = [
     object-fit: cover;
   }
 
-  .project-card__initial {
-    font-family: var(--ff-display);
-    font-size: 2.5rem;
-    font-weight: 700;
+  /* Cards without a screenshot get a soft gradient + a monogram badge
+     instead of one giant flat-color letter filling the whole tile. */
+  .project-card__placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--clr-accent-soft), var(--clr-bg-alt));
+  }
+
+  .project-card__placeholder-badge {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-accent);
     color: var(--clr-accent-dark);
+    font-family: var(--ff-display);
+    font-weight: 700;
+    font-size: 1.3rem;
   }
 
   .project-card__body {
     padding: var(--sp-2) var(--sp-3) var(--sp-3);
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 0.6em;
+  }
+
+  /* Fixed heights (not just flex-stretch) so every card matches even
+     across different grid rows — align-items: stretch on the grid only
+     equalizes cards within the same row, and a short row (like the
+     last, with fewer cards) would otherwise end up much shorter than a
+     row with a long description in it. */
+  .project-card__body h3 {
+    min-height: 2.6em;
   }
 
   .project-card__body p {
     color: var(--clr-ink-soft);
     font-size: var(--fs-small);
-  }
-
-  .project-card__tech {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4em;
-    margin: 0;
-    padding: 0;
-  }
-
-  .project-card__tech li {
-    font-family: var(--ff-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.04em;
-    color: var(--clr-ink-soft);
-    background: var(--clr-bg-alt);
-    padding: 0.2em 0.6em;
-    border-radius: 999px;
+    line-height: 1.5;
+    height: 4.5em;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .project-card__links {
@@ -209,5 +209,43 @@ const projects: Project[] = [
 
   .project-card__links a:hover {
     text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    .projects__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--sp-2);
+    }
+
+    .project-card__placeholder-badge {
+      width: 2.25rem;
+      height: 2.25rem;
+      font-size: 1rem;
+    }
+
+    .project-card__body {
+      padding: var(--sp-1) var(--sp-2) var(--sp-2);
+      gap: 0.4em;
+    }
+
+    .project-card__body h3 {
+      font-size: 0.95rem;
+      min-height: 2.4em;
+    }
+
+    .project-card__body p {
+      font-size: 0.75rem;
+      line-height: 1.4;
+      height: 3.8em;
+      -webkit-line-clamp: 3;
+    }
+
+    .project-card__links {
+      flex-wrap: wrap;
+    }
+
+    .project-card__links a {
+      font-size: 0.75rem;
+    }
   }
 </style>

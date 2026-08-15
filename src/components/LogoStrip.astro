@@ -1,16 +1,15 @@
 ---
 const brands = [
   'Grace Dishes',
-  'Kaptagat Springs Water',
+  'Ubossify',
   'KSUCU-MC',
-  'Elgeyo Marakwet Youth Bunge',
-  'Danley',
+  'ITWASCO',
+  'Kasap Butchery',
 ];
 ---
 
 <div class="logo-strip">
-  <div class="wrap logo-strip__inner">
-    <p class="logo-strip__label">Brands &amp; organizations I've built for</p>
+  <div class="wrap">
     <ul class="logo-strip__list">
       {brands.map((b) => <li>{b}</li>)}
     </ul>
@@ -19,40 +18,42 @@ const brands = [
 
 <style>
   .logo-strip {
-    border-block: 1px solid var(--clr-border);
+    position: relative;
+    z-index: 1;
     background: var(--clr-bg-alt);
   }
 
-  .logo-strip__inner {
+  .logo-strip__list {
     padding-block: var(--sp-3);
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
-    gap: var(--sp-2) var(--sp-4);
-  }
-
-  .logo-strip__label {
-    font-family: var(--ff-mono);
-    font-size: var(--fs-small);
-    color: var(--clr-ink-soft);
-    white-space: nowrap;
-  }
-
-  .logo-strip__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-2) var(--sp-4);
+    gap: var(--sp-2) var(--sp-5);
     list-style: none;
     margin: 0;
-    padding: 0;
   }
 
   .logo-strip__list li {
     font-family: var(--ff-display);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.01em;
     color: var(--clr-ink-soft);
     filter: grayscale(1);
-    opacity: 0.75;
+    opacity: 0.6;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    /* Back to a 2-column table, but left-aligned instead of centered —
+       no spanning trick needed for the odd trailing item, since a
+       left-started table just leaves its last row's second cell empty,
+       same as any normal table would. */
+    .logo-strip__list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      justify-items: start;
+      gap: var(--sp-2) var(--sp-3);
+    }
   }
 </style>

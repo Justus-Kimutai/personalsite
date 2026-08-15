@@ -1,10 +1,10 @@
 ---
 const ventures = [
   { href: 'https://gracedishes.co.ke', label: 'gracedishes.co.ke', tag: 'Founder & CEO' },
-  { href: 'https://kaptagatspringswater.co.ke', label: 'kaptagatspringswater.co.ke' },
+  { href: 'https://ubossify.com', label: 'ubossify.com' },
   { href: 'https://ksucu-mc.co.ke', label: 'ksucu-mc.co.ke' },
-  { href: 'https://elgeyomarakwetyouthbunge.co.ke', label: 'elgeyomarakwetyouthbunge.co.ke', tag: 'Non-fullstack' },
-  { href: 'https://danley.co.ke', label: 'danley.co.ke', tag: 'Non-fullstack' },
+  { href: 'https://itwasco.or.ke', label: 'itwasco.or.ke' },
+  { href: 'https://kasapbutchery.co.ke', label: 'kasapbutchery.co.ke' },
   { href: 'https://github.com/Justus-Kimutai', label: '60+ more projects on GitHub' },
 ];
 ---
@@ -15,25 +15,48 @@ const ventures = [
     <h2>Full&#8209;Stack Engineer</h2>
 
     <div class="services__grid">
-      <p class="services__blurb">
-        I build, deploy, and maintain full-stack web applications with
-        seamless user experiences and robust backend systems. I'm the
-        founder and current CEO of <strong>Grace Dishes</strong>, and have
-        developed a variety of projects:
-      </p>
+      <div>
+        <p class="services__blurb">
+          I design, build, deploy, and maintain full-stack web applications and cross-platform
+          mobile apps, from Astro and React frontends to Node.js/Express backends,
+          Supabase-powered data layers, and payment integrations like M-Pesa STK Push. I'm the
+          founder of
+          <a href="https://ebenezersoftwares.com" target="_blank" rel="noopener noreferrer" class="services__link">Ebenezer Softwares</a>,
+          the company behind
+          <a href="https://gracedishes.co.ke" target="_blank" rel="noopener noreferrer" class="services__link">Grace Dishes</a>
+          and the client sites listed here, and I currently serve as Grace Dishes' CEO. I'm also
+          increasingly focused on AI-driven automation, wiring up systems with tools like n8n and
+          other automation platforms to streamline workflows and repetitive business processes.
+        </p>
 
-      <ul class="services__list">
-        {
-          ventures.map((v) => (
-            <li>
-              <a href={v.href} target="_blank" rel="noopener noreferrer">
-                {v.label}
-              </a>
-              {v.tag && <span class="services__tag">{v.tag}</span>}
-            </li>
-          ))
-        }
-      </ul>
+        <ul class="services__skills">
+          <li>Full-stack web apps</li>
+          <li>Cross-platform mobile apps</li>
+          <li>Backend systems & APIs</li>
+          <li>Payment integrations</li>
+          <li>AI workflow automation (n8n)</li>
+        </ul>
+      </div>
+
+      <div>
+        <ul class="services__list">
+          {
+            ventures.map((v) => (
+              <li>
+                <a href={v.href} target="_blank" rel="noopener noreferrer">
+                  {v.label}
+                </a>
+                {v.tag && <span class="services__tag">{v.tag}</span>}
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="services__cta">
+          <a href="/portfolio" class="btn">See my portfolio</a>
+          <a href="/about" class="btn btn--ghost">More about me</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -51,6 +74,37 @@ const ventures = [
     font-size: 1.1rem;
     color: var(--clr-ink-soft);
     max-width: 42ch;
+  }
+
+  .services__link {
+    color: var(--clr-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--clr-border);
+    text-underline-offset: 0.2em;
+  }
+
+  .services__link:hover {
+    color: var(--clr-accent-dark);
+  }
+
+  .services__skills {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin: var(--sp-2) 0 0;
+    padding: 0;
+    max-width: 42ch;
+  }
+
+  .services__skills li {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--clr-accent-dark);
+    background: var(--clr-accent-soft);
+    padding: 0.35em 0.8em;
+    border-radius: 999px;
   }
 
   .services__list {
@@ -91,6 +145,13 @@ const ventures = [
     background: var(--clr-accent-soft);
     padding: 0.2em 0.6em;
     border-radius: 999px;
+  }
+
+  .services__cta {
+    display: flex;
+    gap: var(--sp-2);
+    margin-top: var(--sp-4);
+    flex-wrap: wrap;
   }
 
   @media (max-width: 800px) {

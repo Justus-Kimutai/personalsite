@@ -1,9 +1,9 @@
 ---
 const navLinks = [
-  { href: '/#home', label: 'Home' },
   { href: '/#services', label: 'Services' },
-  { href: '/#projects', label: 'Projects' },
-  { href: '/#about', label: 'About' },
+  { href: '/portfolio', label: 'Portfolio' },
+  { href: '/about', label: 'About' },
+  { href: '/#contact', label: 'Contact Me' },
   { href: '/blog', label: 'Blog' },
 ];
 ---
@@ -11,19 +11,9 @@ const navLinks = [
 <header class="site-header">
   <div class="wrap header-inner">
     <a href="/" class="logo" aria-label="Justus Kimutai — home">
-      <span class="logo__mark">JK</span>
+      <img src="/favicon.png" alt="" class="logo__mark" width="36" height="36" />
       <span class="logo__word">Kimutai</span>
     </a>
-
-    <button
-      class="nav-toggle"
-      type="button"
-      aria-label="Toggle navigation"
-      aria-expanded="false"
-      data-nav-toggle
-    >
-      <span></span>
-    </button>
 
     <nav class="nav" data-nav>
       <ul class="nav__list">
@@ -37,10 +27,31 @@ const navLinks = [
           ))
         }
       </ul>
-      <a href="/resume.pdf" target="_blank" rel="noopener" class="btn btn--sm">
+      <a href="/resume.pdf" target="_blank" rel="noopener" class="btn btn--sm nav__cta">
         Download CV
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
       </a>
     </nav>
+
+    <div class="header-actions">
+      <a href="/resume.pdf" target="_blank" rel="noopener" class="btn btn--sm header-actions__cta">
+        Download CV
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        data-nav-toggle
+      >
+        <span></span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -55,9 +66,10 @@ const navLinks = [
   }
 
   .header-inner {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
     align-items: center;
-    justify-content: space-between;
+    column-gap: var(--sp-3);
     padding-block: var(--sp-2);
   }
 
@@ -72,15 +84,9 @@ const navLinks = [
   }
 
   .logo__mark {
-    display: grid;
-    place-items: center;
+    display: block;
     width: 2.25rem;
     height: 2.25rem;
-    border-radius: 50%;
-    background: var(--clr-ink);
-    color: var(--clr-accent);
-    font-size: 0.85rem;
-    letter-spacing: 0.02em;
   }
 
   .btn--sm {
@@ -136,9 +142,18 @@ const navLinks = [
   }
 
   .nav {
+    justify-self: center;
+  }
+
+  .nav__cta {
+    display: none;
+  }
+
+  .header-actions {
     display: flex;
     align-items: center;
-    gap: var(--sp-4);
+    gap: var(--sp-2);
+    justify-self: end;
   }
 
   .nav__list {
@@ -163,46 +178,61 @@ const navLinks = [
     color: var(--clr-accent-dark);
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 880px) {
     .nav-toggle {
       display: grid;
     }
 
     .nav {
       position: fixed;
-      inset: 4.5rem 1rem auto 1rem;
-      flex-direction: column;
-      align-items: stretch;
-      gap: var(--sp-2);
+      top: 4.5rem;
+      left: 50%;
+      /* left/right % in `inset` resolve against .nav's containing block,
+         which becomes .site-header (not the viewport) once its
+         backdrop-filter kicks in — so width ended up wrong. vw is
+         always viewport-relative regardless, so it can't drift. */
+      width: 88vw;
       background: var(--clr-surface);
       border: 1px solid var(--clr-border);
       border-radius: var(--radius-md);
       padding: var(--sp-3);
       box-shadow: var(--bs);
-      transform: translateY(-12px);
+      transform: translate(-50%, -12px);
       opacity: 0;
       pointer-events: none;
       transition: transform 0.25s ease, opacity 0.2s ease;
     }
 
     .nav[data-open='true'] {
-      transform: translateY(0);
+      transform: translate(-50%, 0);
       opacity: 1;
       pointer-events: auto;
     }
 
     .nav__list {
       flex-direction: column;
-      align-items: flex-start;
-      gap: var(--sp-2);
+      align-items: stretch;
+      gap: var(--sp-3);
     }
 
-    .btn--sm {
-      align-self: flex-start;
+    .nav__list .nav__link {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .nav__cta {
+      display: inline-flex;
+      width: 100%;
+      justify-content: center;
+      margin-top: var(--sp-3);
+    }
+
+    .header-actions__cta {
+      display: none;
     }
   }
 
-  @media (min-width: 721px) {
+  @media (min-width: 881px) {
     .nav-toggle {
       display: none;
     }

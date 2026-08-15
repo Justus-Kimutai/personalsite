@@ -1,12 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import aboutPhoto from '../assets/about-photo.png';
+import aboutPhoto from '../assets/about-photo.jpg';
 ---
 
 <section class="section about" id="about">
   <div class="wrap about__grid">
     <div class="about__photo">
-      <Image src={aboutPhoto} alt="Justus Kimutai" width={480} height={560} />
+      <Image src={aboutPhoto} alt="Justus Kimutai" width={375} height={562} />
     </div>
 
     <div class="about__copy">
@@ -14,16 +14,16 @@ import aboutPhoto from '../assets/about-photo.png';
       <h2>A bit about me</h2>
 
       <p class="about__lede">
-        I was born in 2002 and raised in a God-fearing family, Founder and
-        CEO of <strong>Gracedishes company</strong> and
-        <strong>Ebenezer Softwares company</strong>.
+        I was born in 2002 and raised in a God-fearing family. I'm the founder of
+        <strong>Ebenezer Softwares</strong>, the company behind
+        <strong>Grace Dishes</strong>, where I also serve as CEO.
         <a href="/resume.pdf" target="_blank" rel="noopener" class="about__resume">Check out my C.V</a>
       </p>
 
       <p>
-        After graduating high school, I joined university to pursue a BSc
-        in Software Engineering — I'm done with my 4-year course, and now
-        working at Gracedishes as CEO while I await graduation in December.
+        After graduating high school, I joined university to pursue a BSc in Software
+        Engineering, and I've since graduated with Second Class Honours, Upper Division. Now I'm
+        pursuing my dream full-time, running Ebenezer Softwares and Grace Dishes as CEO.
       </p>
 
       <p>
@@ -43,8 +43,18 @@ import aboutPhoto from '../assets/about-photo.png';
     align-items: center;
   }
 
+  .about__photo {
+    /* Fixed size on purpose, at every breakpoint — the source photo's
+       own aspect ratio (427:640, matched exactly by the Image width/
+       height above so it's never cropped or stretched) plus a frame
+       that doesn't resize means the photo always looks the same. */
+    margin-inline: auto;
+  }
+
   .about__photo :global(img) {
-    width: 100%;
+    display: block;
+    width: 320px;
+    height: 480px;
     border-radius: var(--radius-md);
     box-shadow: var(--bs);
   }
@@ -76,9 +86,8 @@ import aboutPhoto from '../assets/about-photo.png';
       grid-template-columns: 1fr;
     }
 
-    .about__photo {
-      max-width: 320px;
-      margin-inline: auto;
+    .about__copy {
+      order: -1;
     }
   }
 </style>

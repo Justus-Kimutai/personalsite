@@ -6,8 +6,9 @@ import portrait from '../assets/kimutai-portrait.png';
 ---
 
 <section class="hero" id="home">
-  <div class="blob blob--mint" style="width: 420px; height: 420px; top: -120px; right: -140px;"></div>
-  <div class="blob blob--peach" style="width: 260px; height: 260px; bottom: -60px; left: -80px;"></div>
+  <div class="blob blob--blue" style="width: 340px; height: 340px; top: -80px; right: -60px;"></div>
+  <div class="blob blob--pink" style="width: 300px; height: 300px; top: 30%; left: -140px;"></div>
+  <div class="blob blob--lilac" style="width: 300px; height: 300px; bottom: -80px; right: 6%;"></div>
 
   <div class="wrap hero__inner">
     <SocialRail class="hero__social" />
@@ -19,11 +20,13 @@ import portrait from '../assets/kimutai-portrait.png';
       </div>
     </div>
 
-    <p class="eyebrow">Hi, I am</p>
     <h1 class="hero__name">
       Justus Kimuta<span class="hero__accent-letter">i</span>
     </h1>
-    <p class="hero__role">Software Engineer &#47;&#47; Founder, Grace Dishes</p>
+    <p class="hero__role">
+      Software Engineer &#47;&#47; Founder,
+      <a href="https://gracedishes.co.ke" target="_blank" rel="noopener noreferrer" class="hero__role-link">Grace&nbsp;Dishes</a>
+    </p>
 
     <div class="hero__cta">
       <a href="#services" class="btn">See what I do</a>
@@ -38,6 +41,12 @@ import portrait from '../assets/kimutai-portrait.png';
     overflow: hidden;
   }
 
+  @media (max-width: 880px) {
+    .hero {
+      padding-block: var(--sp-4) var(--sp-5);
+    }
+  }
+
   .hero__inner {
     position: relative;
     display: grid;
@@ -46,10 +55,17 @@ import portrait from '../assets/kimutai-portrait.png';
     gap: var(--sp-2);
   }
 
-  .hero__social {
+  :global(.hero__social) {
     position: absolute;
-    left: 0;
-    top: 40%;
+    /* Photo is centered and min(420px, 82vw) wide (see ArchPhotoFrame),
+       so its left edge sits at 50% - min(210px, 41vw). Pull the rail in
+       to sit just outside that edge instead of flush with the page.
+       Only ever applies above the 880px breakpoint below, where the
+       container is guaranteed wide enough for this not to go negative
+       — max() is just a belt-and-suspenders floor in case that ever
+       changes, so it degrades to the page edge instead of off-canvas. */
+    left: max(8px, calc(50% - min(210px, 41vw) - 190px));
+    top: 28%;
     flex-direction: column;
   }
 
@@ -60,19 +76,17 @@ import portrait from '../assets/kimutai-portrait.png';
 
   .hero__badge {
     position: absolute;
-    right: -6px;
-    bottom: 6px;
+    right: -85px;
+    top: -10px;
   }
 
   .hero__name {
-    font-weight: 700;
+    font-weight: 800;
+    letter-spacing: -0.01em;
   }
 
   .hero__accent-letter {
-    background: linear-gradient(120deg, var(--clr-accent-dark), var(--clr-accent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--clr-ink);
   }
 
   .hero__role {
@@ -84,6 +98,18 @@ import portrait from '../assets/kimutai-portrait.png';
     margin-top: var(--sp-1);
   }
 
+  .hero__role-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--clr-border);
+    text-underline-offset: 0.2em;
+    transition: color 0.2s ease;
+  }
+
+  .hero__role-link:hover {
+    color: var(--clr-accent-dark);
+  }
+
   .hero__cta {
     display: flex;
     gap: var(--sp-2);
@@ -92,12 +118,18 @@ import portrait from '../assets/kimutai-portrait.png';
     justify-content: center;
   }
 
-  @media (max-width: 720px) {
-    .hero__social {
+  @media (max-width: 880px) {
+    :global(.hero__social) {
       position: static;
       flex-direction: row;
       justify-content: center;
       margin-bottom: var(--sp-2);
+    }
+
+    /* Doesn't fit cleanly at this width even scaled down, and clutters
+       the corner of the photo — just drop it on mobile. */
+    .hero__badge {
+      display: none;
     }
   }
 </style>
